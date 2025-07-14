@@ -25,6 +25,28 @@ namespace HPMSWebAPIBackend.Tests.Helpers
             };
         }
 
+        public static CheckIn CreateSampleCheckIn()
+        {
+            return new CheckIn
+            {
+                Id = 1,
+                PatientId = 1,
+                ReasonForVisit = "Test Checkup Reason",
+                Symptoms = "None",
+                PainLevel = 2,
+                PreferredDoctor = "Dr. Test",
+                IsEmergency = false,
+                HasInsurance = true,
+                InsuranceProvider = "Test Insurance",
+                InsurancePolicyNumber = "TestPolicy123",
+                CheckInTime = new DateTime(2025, 1, 1, 10, 30, 0),
+                Status = "Waiting",
+                QueueNumber = "Q001",
+                EstimatedWaitTime = 30,
+                Notes = "Test notes"
+            };
+        }
+
         public static List<Patient> CreateMultiplePatients(int count)
         {
             var patients = new List<Patient>();

@@ -18,6 +18,20 @@ namespace HPMSWebAPIBackend.Tests.Helpers
             Assert.True(patient.IsActive);
         }
 
+        [Fact]
+        public void CreateSampleCheckIn_Valid()
+        {
+            // Act
+            var checkIn = TestDataHelper.CreateSampleCheckIn();
+
+            // Assert
+            Assert.NotNull(checkIn);
+            Assert.Equal(1, checkIn.PatientId);
+            Assert.Equal("Test Checkup Reason", checkIn.ReasonForVisit);
+            Assert.Equal("Waiting", checkIn.Status);
+            Assert.False(checkIn.IsEmergency);
+        }
+
         [Theory]
         [InlineData(1)]
         [InlineData(3)]
