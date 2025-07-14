@@ -1,6 +1,7 @@
 @HPMSWebAPIBackend_HostAddress = http://localhost:5117
 
-GET {{HPMSWebAPIBackend_HostAddress}}/weatherforecast/
+# Get all patients
+GET {{HPMSWebAPIBackend_HostAddress}}/api/patients
 Accept: application/json
 
 ###
