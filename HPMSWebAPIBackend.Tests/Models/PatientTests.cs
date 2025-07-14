@@ -5,7 +5,7 @@ namespace HPMSWebAPIBackend.Tests.Models
     public class PatientTests
     {
         [Fact]
-        public void Patient_Creation_ShouldSetPropertiesCorrectly()
+        public void Patient_Creation_Valid()
         {
             // Arrange & Act
             var patient = new Patient
@@ -40,7 +40,7 @@ namespace HPMSWebAPIBackend.Tests.Models
         }
 
         [Fact]
-        public void Patient_DefaultValues_ShouldBeEmpty()
+        public void Patient_DefaultValues_Empty()
         {
             // Arrange & Act
             var patient = new Patient();
@@ -60,7 +60,7 @@ namespace HPMSWebAPIBackend.Tests.Models
         }
 
         [Fact]
-        public void Patient_FullName_ShouldCombineFirstAndLastName()
+        public void Patient_FullName_Valid()
         {
             // Arrange
             var patient = new Patient
