@@ -7,6 +7,8 @@ namespace HPMSWebAPIBackend.Data
     {
         public HospitalDbContext(DbContextOptions<HospitalDbContext> options) : base(options)
         {
+            // Automatically create database if it doesn't exist
+            Database.EnsureCreated();
         }
 
         public DbSet<Patient> Patients { get; set; }
