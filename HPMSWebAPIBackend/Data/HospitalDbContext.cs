@@ -12,6 +12,7 @@ namespace HPMSWebAPIBackend.Data
         }
 
         public DbSet<Patient> Patients { get; set; }
+        public DbSet<CheckIn> CheckIns { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -41,6 +42,30 @@ namespace HPMSWebAPIBackend.Data
                 
                 // Create unique index on email
                 entity.HasIndex(e => e.Email).IsUnique();
+            });
+
+            // Configure CheckIn entity
+            modelBuilder.Entity<CheckIn>(entity =>
+            {
+                entity.HasKey(e => e.Id);
+                entity.Property(e => e.Id).ValueGeneratedOnAdd();
+                
+                entity.Property(e => e.PatientId).IsRequired();
+                entity.Property(e => e.ReasonForVisit).IsRequired().HasMaxLength(500);
+                entity.Property(e => e.Symptoms).HasMaxLength(200);
+                entity.Property(e => e.PreferredDoctor).HasMaxLength(100);
+                entity.Property(e => e.InsuranceProvider).HasMaxLength(100);
+                entity.Property(e => e.InsurancePolicyNumber).HasMaxLength(50);
+                entity.Property(e => e.Status).HasMaxLength(50).HasDefaultValue("Checked In");
+                entity.Property(e => e.QueueNumber).HasMaxLength(20);
+                entity.Property(e => e.Notes).HasMaxLength(500);
+                entity.Property(e => e.CheckInTime).HasDefaultValueSql("datetime('now')");
+                
+                // Foreign key relationship
+                entity.HasOne(e => e.Patient)
+                      .WithMany()
+                      .HasForeignKey(e => e.PatientId)
+                      .OnDelete(DeleteBehavior.Restrict);
             });
 
         }

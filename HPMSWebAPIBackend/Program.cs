@@ -13,6 +13,7 @@ builder.Services.AddDbContext<HospitalDbContext>(options =>
 
 // Add application services
 builder.Services.AddScoped<IPatientService, PatientService>();
+builder.Services.AddScoped<ICheckInService, CheckInService>();
 
 // Add API documentation
 builder.Services.AddEndpointsApiExplorer();
