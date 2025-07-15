@@ -16,8 +16,9 @@ namespace HPMSWebAPIBackend.Controllers
 
         }
 
-        // Get all active patients
+        // Get all active patients for admin only
         [HttpGet]
+        [AdminAuth]
         public async Task<ActionResult<IEnumerable<Patient>>> GetPatients()
         {
             try
@@ -103,8 +104,9 @@ namespace HPMSWebAPIBackend.Controllers
             }
         }
 
-        // Delete a patient
+        // Delete a patient for admin only
         [HttpDelete("{id}")]
+        [AdminAuth]
         public async Task<IActionResult> DeletePatient(int id)
         {
             try
