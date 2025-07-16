@@ -136,17 +136,18 @@ namespace HPMSWebAPIBackend.Services
 
         public async Task<string> GenerateQueueNumberAsync()
         {
-            var today = DateTime.UtcNow.Date;
-            var tomorrow = today.AddDays(1);
+            // var today = DateTime.UtcNow.Date;
+            // var tomorrow = today.AddDays(1);
 
-            // Count today's check-ins to generate next queue number
-            var todaysCheckInsCount = await _context.CheckIns
-                .CountAsync(c => c.CheckInTime >= today && c.CheckInTime < tomorrow);
+            // // Count today's check-ins to generate next queue number
+            // var todaysCheckInsCount = await _context.CheckIns
+            //     .CountAsync(c => c.CheckInTime >= today && c.CheckInTime < tomorrow);
 
-            var queueNumber = (todaysCheckInsCount + 1).ToString("D3"); // 001, 002, etc.
-            var datePrefix = today.ToString("yyyyMMdd");
+            // var queueNumber = (todaysCheckInsCount + 1).ToString("D3"); // 001, 002, etc.
+            // var datePrefix = today.ToString("yyyyMMdd");
+
+            return "";
             
-            return $"Q{datePrefix}-{queueNumber}";
         }
 
         public async Task<int> CalculateEstimatedWaitTimeAsync()
@@ -165,7 +166,6 @@ namespace HPMSWebAPIBackend.Services
             return await _context.CheckIns
                 .Include(c => c.Patient)
                 .Where(c => c.Status != "Completed" && c.Status != "Cancelled")
-                .OrderBy(c => c.CheckInTime)
                 .ToListAsync();
         }
 

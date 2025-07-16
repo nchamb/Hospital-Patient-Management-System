@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using HPMSWebAPIBackend.Services;
 using HPMSWebAPIBackend.Models;
+using HPMSWebAPIBackend.Attributes;
 
 namespace HPMSWebAPIBackend.Controllers
 {
@@ -16,7 +17,7 @@ namespace HPMSWebAPIBackend.Controllers
             _checkInService = checkInService;
         }
 
-        // Get all check-ins
+        // Get all check-ins (Admin only)
         [HttpGet]
         [AdminAuth]
         public async Task<ActionResult<IEnumerable<CheckIn>>> GetCheckIns()
@@ -137,35 +138,19 @@ namespace HPMSWebAPIBackend.Controllers
             }
         }
 
-        // Get today's check-ins
-        [HttpGet("today")]
-        public async Task<ActionResult<IEnumerable<CheckIn>>> GetTodaysCheckIns()
-        {
-            try
-            {
-                var checkIns = await _checkInService.GetTodaysCheckInsAsync();
-                return Ok(checkIns);
-            }
-            catch (Exception ex)
-            {
-                return StatusCode(500, "An error occurred while retrieving today's check-ins");
-            }
-        }
+        // // Get today's check-ins
+        // [HttpGet("today")]
+        // public async Task<ActionResult<IEnumerable<CheckIn>>> GetTodaysCheckIns()
+        // {
+            
+        // }
 
-        // Get active check-ins (not completed or cancelled)
-        [HttpGet("active")]
-        public async Task<ActionResult<IEnumerable<CheckIn>>> GetActiveCheckIns()
-        {
-            try
-            {
-                var checkIns = await _checkInService.GetActiveCheckInsAsync();
-                return Ok(checkIns);
-            }
-            catch (Exception ex)
-            {
-                return StatusCode(500, "An error occurred while retrieving active check-ins");
-            }
-        }
+        // // Get active check-ins (not completed or cancelled)
+        // [HttpGet("active")]
+        // public async Task<ActionResult<IEnumerable<CheckIn>>> GetActiveCheckIns()
+        // {
+            
+        // }
 
         // Verify patient for check-in
         [HttpPost("verify")]
@@ -187,35 +172,19 @@ namespace HPMSWebAPIBackend.Controllers
             }
         }
 
-        // Generate queue number
-        [HttpGet("queue/next")]
-        public async Task<ActionResult<string>> GenerateQueueNumber()
-        {
-            try
-            {
-                var queueNumber = await _checkInService.GenerateQueueNumberAsync();
-                return Ok(new { QueueNumber = queueNumber });
-            }
-            catch (Exception ex)
-            {
-                return StatusCode(500, "An error occurred while generating queue number");
-            }
-        }
+        // // Generate queue number
+        // [HttpGet("queue/next")]
+        // public async Task<ActionResult<string>> GenerateQueueNumber()
+        // {
 
-        // Get estimated wait time
-        [HttpGet("wait-time")]
-        public async Task<ActionResult<int>> GetEstimatedWaitTime()
-        {
-            try
-            {
-                var waitTime = await _checkInService.CalculateEstimatedWaitTimeAsync();
-                return Ok(new { EstimatedWaitTimeMinutes = waitTime });
-            }
-            catch (Exception ex)
-            {
-                return StatusCode(500, "An error occurred while calculating wait time");
-            }
-        }
+        // }
+
+        // // Get estimated wait time
+        // [HttpGet("wait-time")]
+        // public async Task<ActionResult<int>> GetEstimatedWaitTime()
+        // {
+        //   
+        // }
     }
 
     // DTO for patient verification request

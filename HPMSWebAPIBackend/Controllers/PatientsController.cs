@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using HPMSWebAPIBackend.Services;
 using HPMSWebAPIBackend.Models;
+using HPMSWebAPIBackend.Attributes;
 
 namespace HPMSWebAPIBackend.Controllers
 {
@@ -141,19 +142,20 @@ namespace HPMSWebAPIBackend.Controllers
             }
         }
 
-        // Check if a patient exists
-        [HttpHead("{id}")]
-        public async Task<IActionResult> PatientExists(int id)
-        {
-            try
-            {
-                var exists = await _patientService.PatientExistsAsync(id);
-                return exists ? Ok() : NotFound();
-            }
-            catch (Exception ex)
-            {
-                return StatusCode(500, "An error occurred while checking patient existence");
-            }
-        }
+        // // Check if a patient exists
+        // [HttpHead("{id}")]
+        // public async Task<IActionResult> PatientExists(int id)
+        // {
+        //     try
+        //     {
+        //         var exists = await _patientService.PatientExistsAsync(id);
+        //         return exists ? Ok() : NotFound();
+        //     }
+        //     catch (Exception ex)
+        //     {
+        //         _logger.LogError(ex, "Error checking existence of patient with ID {PatientId}", id);
+        //         return StatusCode(500, "An error occurred while checking patient existence");
+        //     }
+        // }
     }
 }

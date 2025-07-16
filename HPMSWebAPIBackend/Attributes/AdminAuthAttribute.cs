@@ -11,12 +11,12 @@ namespace HPMSWebAPIBackend.Attributes
             var adminService = context.HttpContext.RequestServices.GetRequiredService<IAdminService>();
             
             // Get credentials from headers
-            var adminUsername = context.HttpContext.Request.Headers["Admin-Username"].FirstOrDefault();
-            var adminPassword = context.HttpContext.Request.Headers["Admin-Password"].FirstOrDefault();
+            var adminUsername = context.HttpContext.Request.Headers["adminUsername"].FirstOrDefault();
+            var adminPassword = context.HttpContext.Request.Headers["adminPassword"].FirstOrDefault();
 
             if (string.IsNullOrEmpty(adminUsername) || string.IsNullOrEmpty(adminPassword))
             {
-                context.Result = new UnauthorizedObjectResult("Admin credentials required in headers: Admin-Username, Admin-Password");
+                context.Result = new UnauthorizedObjectResult("Admin credentials required in headers: adminUsername : <value>, adminPassword : <value>");
                 return;
             }
 
@@ -28,7 +28,7 @@ namespace HPMSWebAPIBackend.Attributes
             }
 
             // Store admin username in context for use in controllers
-            context.HttpContext.Items["AdminUsername"] = adminUsername;
+            context.HttpContext.Items["adminUsername"] = adminUsername;
 
             await next();
         }

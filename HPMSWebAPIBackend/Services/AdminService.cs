@@ -21,6 +21,7 @@ namespace HPMSWebAPIBackend.Services
         {
             try
             {
+                // Find the admin user first
                 var admin = await _context.Admins
                     .FirstOrDefaultAsync(a => a.Username == username && a.IsActive);
 
@@ -29,8 +30,9 @@ namespace HPMSWebAPIBackend.Services
                     return false;
                 }
 
-                var passwordHash = HashPassword(password);
-                var isValid = admin.PasswordHash == passwordHash;
+                // Check if password matches
+                var hashedPassword = HashPassword(password);
+                bool credentialsMatch = admin.PasswordHash == hashedPassword;
 
                 if (isValid)
                 {
