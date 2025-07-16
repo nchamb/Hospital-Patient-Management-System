@@ -32,7 +32,7 @@ namespace HPMSWebAPIBackend.Services
 
                 // Check if password matches
                 var hashedPassword = HashPassword(password);
-                bool credentialsMatch = admin.PasswordHash == hashedPassword;
+                bool isValid = admin.PasswordHash == hashedPassword;
 
                 if (isValid)
                 {
