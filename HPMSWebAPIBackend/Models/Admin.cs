@@ -37,14 +37,4 @@ namespace HPMSWebAPIBackend.Models
         [Required]
         public string Password { get; set; } = string.Empty;
     }
-
-    // Simple DTO for admin authentication header
-    public class AdminAuthRequest
-    {
-        [Required]
-        public string Username { get; set; } = string.Empty;
-        
-        [Required]
-        public string Password { get; set; } = string.Empty;
-    }
 }

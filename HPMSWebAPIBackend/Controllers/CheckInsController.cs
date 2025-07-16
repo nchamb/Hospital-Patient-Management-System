@@ -18,6 +18,7 @@ namespace HPMSWebAPIBackend.Controllers
 
         // Get all check-ins
         [HttpGet]
+        [AdminAuth]
         public async Task<ActionResult<IEnumerable<CheckIn>>> GetCheckIns()
         {
             try
@@ -100,8 +101,9 @@ namespace HPMSWebAPIBackend.Controllers
             }
         }
 
-        // Cancel a check-in (soft delete)
+        // Cancel a check-in (soft delete) - Admin only
         [HttpDelete("{id}")]
+        [AdminAuth]
         public async Task<IActionResult> CancelCheckIn(int id)
         {
             try

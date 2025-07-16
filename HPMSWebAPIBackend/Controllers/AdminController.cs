@@ -9,12 +9,10 @@ namespace HPMSWebAPIBackend.Controllers
     public class AdminController : ControllerBase
     {
         private readonly IAdminService _adminService;
-        private readonly ILogger<AdminController> _logger;
 
         public AdminController(IAdminService adminService, ILogger<AdminController> logger)
         {
             _adminService = adminService;
-            _logger = logger;
         }
 
         // POST: api/admin/validate
@@ -33,7 +31,6 @@ namespace HPMSWebAPIBackend.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error validating admin credentials");
                 return StatusCode(500, "An error occurred while validating credentials");
             }
         }
@@ -70,7 +67,6 @@ namespace HPMSWebAPIBackend.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error creating admin");
                 return StatusCode(500, "An error occurred while creating admin");
             }
         }
@@ -106,7 +102,6 @@ namespace HPMSWebAPIBackend.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error getting admin");
                 return StatusCode(500, "An error occurred while retrieving admin");
             }
         }

@@ -52,13 +52,4 @@ namespace HPMSWebAPIBackend.Models
         // Navigation property
         public virtual Patient? Patient { get; set; }
     }
-
-    public enum CheckInStatus
-    {
-        CheckedIn,
-        Waiting,
-        InProgress,
-        Completed,
-        Cancelled
-    }
 }
